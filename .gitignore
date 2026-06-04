@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Production build
+build/
+dist/
+
+# Docusaurus
+.docusaurus/
+
+# Astro
+.astro/
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Screenshots / temp files
+*.png
+*.jpg
+*.jpeg
+*.gif

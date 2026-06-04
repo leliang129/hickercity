@@ -1,0 +1,6 @@
+@import './home.css';
+
+:root {
+  --ifm-font-family-base: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ifm-heading-font-family: "Manrope", "Noto Sans SC", sans-serif;
+}
