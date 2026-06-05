@@ -1,6 +1,9 @@
 ---
-title: 安装 Docker
+title: Docker 安装与环境初始化
 description: 基于官方文档整理 Docker 在 macOS、Windows 与 Ubuntu 上的安装步骤与初始化检查项。
+sidebar_label: 安装与初始化
+sidebar_position: 1
+slug: /cloud-native/docker/install/
 ---
 
 这篇文档整理本地开发和常见 Linux 主机上的 Docker 安装流程。
