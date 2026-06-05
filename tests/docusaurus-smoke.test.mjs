@@ -56,5 +56,5 @@ test('docs navbar links section labels to their landing docs', () => {
   assert.match(html, /<a[^>]+href="\/cloud-native\/"[^>]*>云原生<\/a>/);
   assert.match(html, /<a[^>]+href="\/middleware\/"[^>]*>中间件<\/a>/);
   assert.match(html, /<a[^>]+href="\/devops\/"[^>]*>DevOps<\/a>/);
-  assert.match(html, /<a[^>]+href="\/about\/"[^>]*>关于我<\/a>/);
+  assert.match(html, /<a[^>]+href="\/about\/?"[^>]*>关于我<\/a>/);
 });

@@ -1,5 +1,5 @@
 ---
-title: 中间件
+title: middleware-system
 description: 中间件栏目概览，整理数据库、缓存、搜索与消息系统相关实践。
 sidebar_position: 0
 ---

@@ -3,8 +3,6 @@ import Icon from '../Icon';
 
 type LatestArticle = {
   title: string;
-  excerpt: string;
-  tags: readonly {label: string; className: string}[];
   date: string;
   views: string;
   thumbClass: string;
@@ -31,14 +29,6 @@ export default function LatestArticlesPanel({items}: LatestArticlesPanelProps): 
             <div className={`thumb ${article.thumbClass}`} />
             <div className="latest-copy">
               <h3>{article.title}</h3>
-              <p>{article.excerpt}</p>
-              <div className="latest-tags">
-                {article.tags.map((tag) => (
-                  <span key={`${article.title}-${tag.label}`} className={`tag-pill ${tag.className}`}>
-                    {tag.label}
-                  </span>
-                ))}
-              </div>
               <div className="latest-meta">
                 <span>You</span>
                 <span className="dot" />

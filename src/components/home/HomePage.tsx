@@ -1,9 +1,8 @@
 import {HtmlClassNameProvider} from '@docusaurus/theme-common';
-import {heroStats, hotArticles, latestArticles, socialLinks, techItems, updates, values} from '../../data/homepage';
+import {heroStats, hotArticles, latestArticles, techItems, updates, values} from '../../data/homepage';
 import HomeHeader from './HomeHeader';
 import HomeSearchDialog from './HomeSearchDialog';
 import HomeThemeToggle from './HomeThemeToggle';
-import AboutPanel from './sections/AboutPanel';
 import HeroSection from './sections/HeroSection';
 import HotArticlesPanel from './sections/HotArticlesPanel';
 import LatestArticlesPanel from './sections/LatestArticlesPanel';
@@ -23,10 +22,7 @@ export default function HomePage(): JSX.Element {
             <section className="content-grid">
               <HotArticlesPanel items={hotArticles} />
               <LatestArticlesPanel items={latestArticles} />
-              <aside className="side-stack">
-                <RecentUpdatesPanel items={updates} />
-                <AboutPanel links={socialLinks} />
-              </aside>
+              <RecentUpdatesPanel items={updates} />
             </section>
             <ValueStrip items={values} />
           </main>

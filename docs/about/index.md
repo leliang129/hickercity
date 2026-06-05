@@ -2,6 +2,7 @@
 title: 关于本站
 description: CloudOps Hub 的内容定位、写作方式与维护计划。
 sidebar_position: 0
+slug: /about
 ---
 
 CloudOps Hub 是一个面向云原生、运维、DevOps 和中间件实践的技术文档站。它不追求把所有知识点一次性铺满，而是持续把真实工作和学习中遇到的问题沉淀成结构化内容。

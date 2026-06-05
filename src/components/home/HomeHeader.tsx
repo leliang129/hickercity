@@ -47,7 +47,7 @@ export default function HomeHeader({searchTrigger = null, themeToggle = null}: H
         {searchTrigger || themeToggle ? <span className="header-divider" aria-hidden="true" /> : null}
         {themeToggle}
         <Link className="avatar-button" to="/about/" aria-label="关于我">
-          <span className="avatar-face" />
+          <img className="avatar-image" src="/img/about-avatar.svg" width="46" height="46" alt="" aria-hidden="true" />
         </Link>
       </div>
     </header>

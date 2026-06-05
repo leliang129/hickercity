@@ -76,6 +76,21 @@ Start-Process 'Docker Desktop Installer.exe' -Wait -ArgumentList 'install', '--u
 - `--user` 是单用户安装模式，适合个人开发机
 - 需要 Windows 容器时，通常使用全用户安装模式
 
+## Linux 一键安装脚本
+
+官方提供了便捷脚本，一行命令完成安装：
+
+```bash
+curl -fsSL https://get.docker.com | bash -s docker
+# 可指定镜像源: curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
+sudo systemctl enable --now docker
+sudo docker run --rm hello-world
+```
+
+:::caution
+一键脚本适合快速验证和开发环境。生产环境建议走[官方仓库安装](#ubuntu-安装-docker-engine)，便于版本管理和安全审计。
+:::
+
 ## Ubuntu 安装 Docker Engine
 
 适用场景：

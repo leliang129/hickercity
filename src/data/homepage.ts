@@ -36,11 +36,6 @@ export const hotArticles = [
 export const latestArticles = [
   {
     title: '使用 Argo Rollouts 实现 Kubernetes 灰度发布',
-    excerpt: '详细如何使用 Argo Rollouts 实现蓝绿部署、金丝雀发布等高级发布策略。',
-    tags: [
-      {label: 'Argo Rollouts', className: 'tag-green'},
-      {label: 'Kubernetes', className: 'tag-blue'},
-    ],
     date: '2024-05-20',
     views: '892',
     thumbClass: 'thumb-rollouts',
@@ -48,11 +43,6 @@ export const latestArticles = [
   },
   {
     title: 'MySQL 索引原理与优化实践',
-    excerpt: '深入剖析 MySQL 索引原理，结合实际案例讲解索引优化技巧。',
-    tags: [
-      {label: 'MySQL', className: 'tag-blue'},
-      {label: '数据库', className: 'tag-green'},
-    ],
     date: '2024-05-18',
     views: '756',
     thumbClass: 'thumb-mysql',
@@ -60,11 +50,6 @@ export const latestArticles = [
   },
   {
     title: 'Elasticsearch 集群搭建与性能调优',
-    excerpt: '从零搭建 ES 集群，详解分片、副本、性能调优等核心知识点。',
-    tags: [
-      {label: 'Elasticsearch', className: 'tag-green'},
-      {label: '搜索引擎', className: 'tag-violet'},
-    ],
     date: '2024-05-16',
     views: '623',
     thumbClass: 'thumb-elastic',
@@ -78,13 +63,6 @@ export const updates = [
   {title: 'Elasticsearch 集群搭建与调优', href: '/middleware/elasticsearch/', date: '2024-05-16'},
   {title: 'Redis 持久化机制详解', href: '/middleware/redis/', date: '2024-05-14'},
   {title: 'Kafka 消息可靠性保证机制', href: '/middleware/kafka/', date: '2024-05-12'},
-] as const;
-
-export const socialLinks = [
-  {label: 'GitHub', icon: 'github', href: 'https://github.com'},
-  {label: '微信群', icon: 'message', href: '#'},
-  {label: '邮箱', icon: 'mail', href: 'mailto:hello@example.com'},
-  {label: 'RSS', icon: 'rss', href: '#'},
 ] as const;
 
 export const values = [

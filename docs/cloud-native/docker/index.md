@@ -19,4 +19,4 @@ sidebar_position: 2
 
 ## 已有文档
 
-- [安装 Docker](/cloud-native/docker/installation/)
+- [安装 Docker](/cloud-native/docker/install/)

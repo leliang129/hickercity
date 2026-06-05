@@ -22,7 +22,6 @@ test('homepage contains translated content panels and search shell markers', () 
   assert.match(homepage, /热门文章/);
   assert.match(homepage, /最新文章/);
   assert.match(homepage, /最近更新/);
-  assert.match(homepage, /关于本站/);
   assert.match(homepage, /站点价值/);
   assert.match(homepage, /data-home-search-open/);
   assert.match(homepage, /data-home-theme-toggle/);
