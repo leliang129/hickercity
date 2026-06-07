@@ -172,3 +172,179 @@ test('grafana docs sidebar expands the generated series items', () => {
   assert.match(sidebar, /运维与故障排查/);
   assert.match(sidebar, /端到端可观测化案例/);
 });
+
+test('kafka index becomes a series overview page', () => {
+  const html = readBuiltFile('middleware/kafka/index.html');
+
+  assert.match(html, /Kafka 学习地图/);
+  assert.match(html, /安装与初始化/);
+  assert.match(html, /常用命令与 CLI 工具/);
+  assert.match(html, /Topic/);
+  assert.match(html, /端到端消息链路案例/);
+});
+
+test('kafka series routes build successfully', () => {
+  const routes = [
+    'middleware/kafka/getting-started/index.html',
+    'middleware/kafka/installation-and-bootstrap/index.html',
+    'middleware/kafka/common-commands-and-cli-tools/index.html',
+    'middleware/kafka/topic-partition-and-replication/index.html',
+    'middleware/kafka/producers-consumers-and-offsets/index.html',
+    'middleware/kafka/reliability-and-delivery-semantics/index.html',
+    'middleware/kafka/operations-and-troubleshooting/index.html',
+    'middleware/kafka/performance-and-capacity-planning/index.html',
+    'middleware/kafka/end-to-end-message-flow-case/index.html',
+  ];
+
+  routes.forEach((route) => {
+    const html = readBuiltFile(route);
+    assert.match(html, /Kafka|Topic|Partition|Producer|Consumer|Offset|可靠性|消息|Broker/i);
+  });
+});
+
+test('kafka docs sidebar expands the generated series items', () => {
+  const html = readBuiltFile('middleware/kafka/index.html');
+  const sidebar = extractSidebarMarkup(html);
+
+  assert.match(sidebar, /Kafka/);
+  assert.match(sidebar, /Kafka 与事件流入门/);
+  assert.match(sidebar, /安装与初始化/);
+  assert.match(sidebar, /常用命令与 CLI 工具/);
+  assert.match(sidebar, /Topic、Partition 与副本机制/);
+  assert.match(sidebar, /生产者、消费者与位点管理/);
+  assert.match(sidebar, /可靠性与交付语义/);
+  assert.match(sidebar, /运维与故障排查/);
+  assert.match(sidebar, /性能调优与容量规划/);
+  assert.match(sidebar, /端到端消息链路案例/);
+});
+
+test('elasticsearch index becomes a series overview page', () => {
+  const html = readBuiltFile('middleware/elasticsearch/index.html');
+
+  assert.match(html, /Elasticsearch 学习地图/);
+  assert.match(html, /安装与初始化/);
+  assert.match(html, /Mapping/);
+  assert.match(html, /端到端搜索链路案例/);
+});
+
+test('elasticsearch series routes build successfully', () => {
+  const routes = [
+    'middleware/elasticsearch/getting-started/index.html',
+    'middleware/elasticsearch/installation-and-bootstrap/index.html',
+    'middleware/elasticsearch/shards-replicas-and-cluster-model/index.html',
+    'middleware/elasticsearch/mappings-fields-and-index-templates/index.html',
+    'middleware/elasticsearch/query-dsl-and-aggregations/index.html',
+    'middleware/elasticsearch/operations-and-troubleshooting/index.html',
+    'middleware/elasticsearch/performance-and-capacity-planning/index.html',
+    'middleware/elasticsearch/end-to-end-search-case/index.html',
+  ];
+
+  routes.forEach((route) => {
+    const html = readBuiltFile(route);
+    assert.match(html, /Elasticsearch|Index|Shard|Replica|Mapping|Query|聚合|搜索|cluster/i);
+  });
+});
+
+test('elasticsearch docs sidebar expands the generated series items', () => {
+  const html = readBuiltFile('middleware/elasticsearch/index.html');
+  const sidebar = extractSidebarMarkup(html);
+
+  assert.match(sidebar, /Elasticsearch/);
+  assert.match(sidebar, /Elasticsearch 与搜索分析入门/);
+  assert.match(sidebar, /安装与初始化/);
+  assert.match(sidebar, /分片、副本与集群模型/);
+  assert.match(sidebar, /Mapping、字段与索引模板/);
+  assert.match(sidebar, /Query DSL 与聚合分析/);
+  assert.match(sidebar, /运维与故障排查/);
+  assert.match(sidebar, /性能调优与容量规划/);
+  assert.match(sidebar, /端到端搜索链路案例/);
+});
+
+test('gitlab index becomes a series overview page', () => {
+  const html = readBuiltFile('devops/gitlab/index.html');
+
+  assert.match(html, /GitLab 学习地图/);
+  assert.match(html, /安装与初始化/);
+  assert.match(html, /Merge Request/);
+  assert.match(html, /GitLab CI/);
+  assert.match(html, /端到端交付案例/);
+});
+
+test('gitlab series routes build successfully', () => {
+  const routes = [
+    'devops/gitlab/getting-started/index.html',
+    'devops/gitlab/installation-and-bootstrap/index.html',
+    'devops/gitlab/repository-and-branch-strategy/index.html',
+    'devops/gitlab/merge-request-and-code-review/index.html',
+    'devops/gitlab/gitlab-ci-pipeline-basics/index.html',
+    'devops/gitlab/runners-variables-and-artifacts/index.html',
+    'devops/gitlab/permissions-and-project-governance/index.html',
+    'devops/gitlab/operations-and-troubleshooting/index.html',
+    'devops/gitlab/end-to-end-delivery-case/index.html',
+  ];
+
+  routes.forEach((route) => {
+    const html = readBuiltFile(route);
+    assert.match(html, /GitLab|MR|Merge Request|CI|Runner|权限|交付|pipeline/i);
+  });
+});
+
+test('gitlab docs sidebar expands the generated series items', () => {
+  const html = readBuiltFile('devops/gitlab/index.html');
+  const sidebar = extractSidebarMarkup(html);
+
+  assert.match(sidebar, /GitLab/);
+  assert.match(sidebar, /GitLab 与团队协作入门/);
+  assert.match(sidebar, /安装与初始化/);
+  assert.match(sidebar, /仓库组织与分支策略/);
+  assert.match(sidebar, /Merge Request 与代码评审/);
+  assert.match(sidebar, /GitLab CI 与流水线基础/);
+  assert.match(sidebar, /Runner、变量与制品管理/);
+  assert.match(sidebar, /权限治理与项目管理/);
+  assert.match(sidebar, /运维与故障排查/);
+  assert.match(sidebar, /端到端交付案例/);
+});
+
+test('jenkins index becomes a series overview page', () => {
+  const html = readBuiltFile('devops/jenkins/index.html');
+
+  assert.match(html, /Jenkins 学习地图/);
+  assert.match(html, /Pipeline/);
+  assert.match(html, /共享库/);
+  assert.match(html, /端到端流水线案例/);
+});
+
+test('jenkins series routes build successfully', () => {
+  const routes = [
+    'devops/jenkins/getting-started/index.html',
+    'devops/jenkins/installation-and-bootstrap/index.html',
+    'devops/jenkins/pipeline-and-jenkinsfile/index.html',
+    'devops/jenkins/agents-tools-and-workspace/index.html',
+    'devops/jenkins/shared-library-and-reuse/index.html',
+    'devops/jenkins/credentials-and-parameterization/index.html',
+    'devops/jenkins/plugin-and-controller-governance/index.html',
+    'devops/jenkins/operations-and-troubleshooting/index.html',
+    'devops/jenkins/end-to-end-pipeline-case/index.html',
+  ];
+
+  routes.forEach((route) => {
+    const html = readBuiltFile(route);
+    assert.match(html, /Jenkins|Pipeline|Agent|Workspace|凭据|插件|控制器|流水线/i);
+  });
+});
+
+test('jenkins docs sidebar expands the generated series items', () => {
+  const html = readBuiltFile('devops/jenkins/index.html');
+  const sidebar = extractSidebarMarkup(html);
+
+  assert.match(sidebar, /Jenkins/);
+  assert.match(sidebar, /Jenkins 与持续交付入门/);
+  assert.match(sidebar, /安装与初始化/);
+  assert.match(sidebar, /Pipeline 与 Jenkinsfile/);
+  assert.match(sidebar, /Agent、工具链与 Workspace/);
+  assert.match(sidebar, /共享库与流水线复用/);
+  assert.match(sidebar, /凭据与参数化执行/);
+  assert.match(sidebar, /插件与控制器治理/);
+  assert.match(sidebar, /运维与故障排查/);
+  assert.match(sidebar, /端到端流水线案例/);
+});

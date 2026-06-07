@@ -64,6 +64,72 @@ docker run -d \
 - 修改默认密码
 - 增加一个最基本的数据源，例如 Prometheus
 
+如果你不想用容器，也可以直接用二进制包部署，适合放在单机 Linux 主机上做轻量运行或接入现有 systemd 管理。官方入口放这里：
+
+- [Grafana OSS Linux 下载页](https://grafana.com/grafana/download?edition=oss&platform=linux)
+
+如果你已经确认了目标版本，再按版本号下载对应的 `tar.gz` 包：
+
+```bash
+export GRAFANA_VERSION=<your-version>
+wget https://dl.grafana.com/oss/release/grafana-${GRAFANA_VERSION}.linux-amd64.tar.gz
+tar -xzf grafana-${GRAFANA_VERSION}.linux-amd64.tar.gz
+
+sudo useradd --system --no-create-home --shell /sbin/nologin grafana
+sudo mkdir -p /opt/grafana /etc/grafana /var/lib/grafana /var/log/grafana
+sudo cp -r grafana-${GRAFANA_VERSION}/* /opt/grafana/
+sudo cp /opt/grafana/conf/sample.ini /etc/grafana/grafana.ini
+sudo chown -R grafana:grafana /opt/grafana /etc/grafana /var/lib/grafana /var/log/grafana
+```
+
+最少要把配置、数据和日志目录分清楚，避免所有内容都堆在解压目录里。比如在 `/etc/grafana/grafana.ini` 里明确这些路径：
+
+```ini
+[paths]
+data = /var/lib/grafana
+logs = /var/log/grafana
+plugins = /var/lib/grafana/plugins
+provisioning = /opt/grafana/conf/provisioning
+```
+
+然后为它补一个 `systemd` 服务：
+
+```ini
+[Unit]
+Description=Grafana OSS
+After=network.target
+
+[Service]
+User=grafana
+Group=grafana
+Type=simple
+WorkingDirectory=/opt/grafana
+ExecStart=/opt/grafana/bin/grafana server \
+  --config=/etc/grafana/grafana.ini \
+  --homepath=/opt/grafana
+Restart=on-failure
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
+```
+
+保存到 `/etc/systemd/system/grafana.service` 后执行：
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now grafana
+sudo systemctl status grafana
+```
+
+如果服务正常，仍然默认监听 `3000` 端口。可以先用下面几个动作确认它已经跑起来：
+
+- `ss -lntp | grep 3000`
+- `curl -I http://127.0.0.1:3000`
+- `journalctl -u grafana -n 50 --no-pager`
+
+二进制部署的好处是目录和升级过程更可控，尤其适合已经有统一主机基线、日志采集和 systemd 管理规范的环境；代价是你需要自己处理升级、备份和权限细节。
+
 ## Dashboard 不是越多越好
 
 一个健康的 Grafana 体系里，Dashboard 应该服务于明确场景，例如：
